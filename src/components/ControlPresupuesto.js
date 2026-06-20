@@ -1,18 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { formatearCantidad } from '../helpers';
 
-//recibe los props desde app
-const ControlPresupuesto = ({ presupuesto, gastos }) => {
+const ControlPresupuesto = ({ presupuesto, gastos, resetearApp }) => {
   const [disponible, setDisponible] = useState(0);
   const [gastado, setGastado] = useState(0);
 
- 
   useEffect(() => {
-    //suma los gastos
-    const totalGastado = gastos.reduce(
-      (total, gasto) => total + Number(gasto.cantidad),
-      0
-    );
+    const totalGastado = gastos.reduce((total, gasto) => total + Number(gasto.cantidad), 0);
     const totalDisponible = Number(presupuesto) - totalGastado;
 
     setGastado(totalGastado);
@@ -21,29 +16,37 @@ const ControlPresupuesto = ({ presupuesto, gastos }) => {
 
   return (
     <View style={styles.contenedor}>
-        <Text style={styles.titulo}>Progreso de Gastos</Text>
-      <Text style={styles.texto}>
-        <Text style={styles.label}>Presupuesto: </Text>${presupuesto}
-      </Text>
-      <Text style={styles.texto}>
-        <Text style={styles.label}>Disponible: </Text>${disponible}
-      </Text>
-      <Text style={styles.texto}>
-        <Text style={styles.label}>Gastado: </Text>${gastado}
-      </Text>
+      
+     <View style={styles.centrarGrafica}>
+        <View style={styles.graficaFalsa}>
+            <Text style={styles.porcentaje}>0%</Text>
+            <Text style={styles.textoGastado}>Gastado</Text>
+        </View>
+      </View>
+
+      <View style={styles.contenedorTextos}>
+        <Pressable style={styles.botonReset} onPress={resetearApp}>
+            <Text style={styles.textoBotonReset}>Reiniciar App</Text>
+        </Pressable>
+
+        <Text style={styles.texto}>
+          <Text style={styles.label}>Presupuesto: </Text>
+          {formatearCantidad(presupuesto)}
+        </Text>
+        <Text style={styles.texto}>
+          <Text style={styles.label}>Disponible: </Text>
+          {formatearCantidad(disponible)}
+        </Text>
+        <Text style={styles.texto}>
+          <Text style={styles.label}>Gastado: </Text>
+          {formatearCantidad(gastado)}
+        </Text>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-    titulo:{
-        fontSize: 28,
-        fontWeight: '600',
-        color: '#002b6b',
-        textAlign: 'center',
-        marginTop: 20,
-        marginBottom: 24,
-    },
   contenedor: {
     backgroundColor: '#FFF',
     width: '90%',
@@ -53,6 +56,39 @@ const styles = StyleSheet.create({
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 6 },
     elevation: 5,
+  },
+  centrarGrafica: {
+      alignItems: 'center'
+  },
+  graficaFalsa: {
+      width: 200,
+      height: 200,
+      borderRadius: 100, 
+      borderWidth: 20, 
+      borderColor: '#F5F5F5',
+      justifyContent: 'center',
+      alignItems: 'center',
+  },
+  porcentaje: {
+      fontSize: 50,
+      color: '#3b82f6',
+      fontWeight: '900',
+      textAlign: 'center'
+  },
+  contenedorTextos: {
+      marginTop: 20
+  },
+  botonReset: {
+      backgroundColor: '#DB2777',
+      padding: 10,
+      borderRadius: 5,
+      marginBottom: 20
+  },
+  textoBotonReset: {
+      textAlign: 'center',
+      color: '#FFF',
+      fontWeight: 'bold',
+      textTransform: 'uppercase'
   },
   texto: {
     fontSize: 20,

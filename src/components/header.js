@@ -3,20 +3,23 @@ import React from 'react';
 
 const Header = () => {
   return (
-    <View>
-      <Text style={style.texto}>Planificador</Text>
+    <View style={styles.header}>
+      <Text style={styles.texto}>Planificador de Gastos</Text>
     </View>
   );
 }
 
-const style = StyleSheet.create({
+const styles = StyleSheet.create({
+  header: {
+    backgroundColor: '#3b82f6',
+  },
   texto: {
     textAlign: 'center',
-    fontSize: 20,
+    fontSize: 22,
     color: '#FFF',
     textTransform: 'uppercase',
     fontWeight: 'bold',
-    paddingTop: 20,
+    paddingTop: 70,
   }
 });
 

@@ -1,23 +1,20 @@
 import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import React from 'react';
 
-// Recibe presupuesto, setPresupuesto y handlePresupuesto como props desde App.js
 const NuevoPresupuesto = ({ presupuesto, setPresupuesto, handlePresupuesto }) => {
-
   return (
     <View style={styles.contenedor}>
-      <Text style={styles.label}>Agregar Presupuesto</Text>
+      <Text style={styles.label}>Definir Presupuesto</Text>
 
       <TextInput
         style={styles.input}
         keyboardType='numeric'
-        placeholder='Agrega tu presupuesto: Ej 5000'
+        placeholder='Ej. 2000'
         placeholderTextColor="#bababa"
         value={presupuesto}
-        onChangeText={setPresupuesto}  // Actualiza el estado en App.js
+        onChangeText={setPresupuesto} 
       />
 
-      
       <Pressable style={styles.boton} onPress={handlePresupuesto}>
         <Text style={styles.btnText}>Agregar Presupuesto</Text>
       </Pressable>
@@ -41,7 +38,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 24,
     color: "#3b82f6",
-    marginBottom: 10,
   },
   input: {
     backgroundColor: '#F5F5F5',
